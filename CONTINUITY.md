@@ -18,6 +18,7 @@ The static company site for 153 Fish LLC: one `index.html` plus images. No build
 - `.github/workflows/uptime.yml` runs every 10 minutes (public repo, so the minutes are free) and runs `.github/uptime/check.py`: www, the apex redirect, candlesandcarols `/healthz`, possetracker `/healthz`, gpa, www.gpajourney.com, and the infra-web-01 heartbeat (`/status/heartbeat.txt`, stale after 20 min). Two failed runs in a row send one alert to the Grok Bot webhook; recovery sends one more. State rides in the Actions cache.
 - Secrets: `ALERT_WEBHOOK_URL`, `ALERT_WEBHOOK_SECRET`. Mute: disable the `uptime` workflow in Actions. Details: infra-web `docs/CONTINUITY.md` (Alerts).
 - GitHub turns schedules off after 60 days with no commits; infra-web-01 alerts when that happens. Re-enable the workflow in Actions.
+- The schedule is `3-59/10` (minutes :03, :13, ...) to stay off GitHub's busy :00 minute. infra-web-01 alerts "outside uptime check has not run in over 90 minutes" from the newest run's `created_at` in the GitHub API (re-read every 30 min, cached in `/var/lib/153fish/outside-check`). If schedules stop firing while the workflow shows active: `gh workflow disable uptime` then `gh workflow enable uptime`, then `gh workflow run uptime` (Dec 8, 2026: the new schedule never fired until re-registered).
 
 ## Rollback
 - On the server: `sudo /opt/infra-web/deploy/deploy.sh rollback www` (holds the bad commit), then fix forward or `deploy.sh resume www`.

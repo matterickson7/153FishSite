@@ -5,9 +5,12 @@
 # Note: GitHub disables schedules in a public repo after 60 days with no
 # commits; infra-web-01's health check alerts if this stops running.
 name: uptime
+# Off the :00/:10 minutes: GitHub delays or drops schedules at busy minutes,
+# and a brand-new schedule may not fire until it is re-registered (Dec 8:
+# no scheduled run for 1h40m after #8; fixed by disable/enable + this commit).
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "3-59/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
