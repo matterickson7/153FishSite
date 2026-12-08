@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Repo-only files: not exported, so never published on the site.
+CONTINUITY.md export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
