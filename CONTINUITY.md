@@ -14,6 +14,11 @@ The static company site for 153 Fish LLC: one `index.html` plus images. No build
 - `CONTINUITY.md` and the git files are `export-ignore`, so they never go live.
 - The Content-Security-Policy lives in infra-web `caddy/snippets.caddy` (`www_headers`), with sha256 hashes of the inline scripts and styles. If you change an inline `<script>`, `<style>` or `style=""`/`onclick` in `index.html`, update those hashes in infra-web in the same change, or the browser blocks it.
 
+## Outside uptime check
+- `.github/workflows/uptime.yml` runs every 10 minutes (public repo, so the minutes are free) and runs `.github/uptime/check.py`: www, the apex redirect, candlesandcarols `/healthz`, possetracker `/healthz`, gpa, www.gpajourney.com, and the infra-web-01 heartbeat (`/status/heartbeat.txt`, stale after 20 min). Two failed runs in a row send one alert to the Grok Bot webhook; recovery sends one more. State rides in the Actions cache.
+- Secrets: `ALERT_WEBHOOK_URL`, `ALERT_WEBHOOK_SECRET`. Mute: disable the `uptime` workflow in Actions. Details: infra-web `docs/CONTINUITY.md` (Alerts).
+- GitHub turns schedules off after 60 days with no commits; infra-web-01 alerts when that happens. Re-enable the workflow in Actions.
+
 ## Rollback
 - On the server: `sudo /opt/infra-web/deploy/deploy.sh rollback www` (holds the bad commit), then fix forward or `deploy.sh resume www`.
 - Or revert the commit on `main`.
