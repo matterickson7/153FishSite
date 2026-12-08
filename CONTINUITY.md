@@ -24,4 +24,4 @@ The static company site for 153 Fish LLC: one `index.html` plus images. No build
 - Or revert the commit on `main`.
 
 ## Open
-- An old DigitalOcean App Platform app (`onehundredandfiftythreefishllc`) still builds this repo on every push. DNS no longer points at it. Retiring it needs Matt's yes.
+- Nothing. (The old DigitalOcean App Platform app for this site is gone; only `gpajourney-landing`, `gpa` and `possetracker-app` remain on App Platform.)
