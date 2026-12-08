@@ -1,0 +1,22 @@
+# Continuity: 153FishSite
+
+Last updated: 2026-12-08 (CT). Rules for every app: [infra-web docs/STANDARDS.md](https://github.com/matterickson7/infra-web/blob/main/docs/STANDARDS.md). No secrets or contact details here.
+
+## What it does
+The static company site for 153 Fish LLC: one `index.html` plus images. No build step.
+
+## What is live
+- https://www.153fishllc.com, served by Caddy on `infra-web-01` from `/var/lib/153fish/sites/www/current`.
+- https://153fishllc.com redirects (301) to www.
+
+## How it deploys
+- Merge to `main`. Within about 2 minutes the infra-web deploy timer (`deploy.sh`, target `www`) exports the commit into a new release folder, switches `current`, and checks that the home page returns 200. If the check fails, it switches back.
+- `CONTINUITY.md` and the git files are `export-ignore`, so they never go live.
+- The Content-Security-Policy lives in infra-web `caddy/snippets.caddy` (`www_headers`), with sha256 hashes of the inline scripts and styles. If you change an inline `<script>`, `<style>` or `style=""`/`onclick` in `index.html`, update those hashes in infra-web in the same change, or the browser blocks it.
+
+## Rollback
+- On the server: `sudo /opt/infra-web/deploy/deploy.sh rollback www` (holds the bad commit), then fix forward or `deploy.sh resume www`.
+- Or revert the commit on `main`.
+
+## Open
+- An old DigitalOcean App Platform app (`onehundredandfiftythreefishllc`) still builds this repo on every push. DNS no longer points at it. Retiring it needs Matt's yes.
