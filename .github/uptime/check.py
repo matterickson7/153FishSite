@@ -12,6 +12,7 @@ CHECKS = [
     ("apex", "https://153fishllc.com/", 301, None),
     ("candlesandcarols", "https://candlesandcarols.153fishllc.com/healthz", 200, None),
     ("possetracker", "https://possetracker.153fishllc.com/healthz", 200, '"ok"'),
+    ("budget", "https://budget.153fishllc.com/health", 200, '"UP"'),
     ("gpa", "https://gpa.153fishllc.com/", 200, None),
     ("gpajourney-landing", "https://www.gpajourney.com/", 200, None),
 ]
